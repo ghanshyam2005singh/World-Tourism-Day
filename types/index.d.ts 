@@ -1,0 +1,7 @@
+export interface UserCertificateData {
+  name: string;
+  gender: string;
+  profession: string;
+  email: string;
+  [key: string]: string;
+}
