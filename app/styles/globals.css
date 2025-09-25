@@ -9,6 +9,7 @@ html, body {
   color: #222;
 }
 
+/* Default links (for light backgrounds) */
 a {
   color: #0057b7;
   text-decoration: none;
@@ -16,7 +17,29 @@ a {
 }
 a:hover {
   color: #003580;
-  text-decoration: underline;
+}
+
+/* Links on dark backgrounds (override blue links) */
+footer a,
+header a,
+.bg-gradient-to-r a,
+[class*="from-[#002147]"] a,
+[class*="from-[#0057b7]"] a,
+[class*="bg-[#002147]"] a,
+[class*="bg-[#0057b7]"] a {
+  color: white !important;
+  text-decoration-color: rgba(255, 255, 255, 0.5);
+}
+
+footer a:hover,
+header a:hover,
+.bg-gradient-to-r a:hover,
+[class*="from-[#002147]"] a:hover,
+[class*="from-[#0057b7]"] a:hover,
+[class*="bg-[#002147]"] a:hover,
+[class*="bg-[#0057b7]"] a:hover {
+  color: #f5f6fa !important;
+  text-decoration-color: #f5f6fa;
 }
 
 button {

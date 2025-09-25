@@ -14,11 +14,39 @@ body {
   color: var(--text-color);
 }
 
+/* Default links (for light backgrounds) */
 a {
   color: var(--primary-color);
+  text-decoration: none;
+  transition: color 0.2s;
 }
 a:hover {
   color: var(--primary-dark);
+}
+
+/* Links on dark backgrounds (footer, header, etc.) */
+.bg-gradient-to-r a,
+footer a,
+header a,
+[class*="from-[#002147]"] a,
+[class*="from-[#0057b7]"] a,
+[class*="bg-[#002147]"] a,
+[class*="bg-[#0057b7]"] a {
+  color: white !important;
+  text-decoration-color: rgba(255, 255, 255, 0.5);
+}
+
+.bg-gradient-to-r a:hover,
+footer a:hover,
+header a:hover,
+[class*="from-[#002147]"] a:hover,
+[class*="from-[#0057b7]"] a:hover,
+[class*="bg-[#002147]"] a:hover,
+[class*="bg-[#0057b7]"] a:hover {
+  /* If background is white on hover, use primary color for text */
+  background: var(--accent-color) !important;
+  color: var(--primary-color) !important;
+  text-decoration-color: var(--primary-color);
 }
 
 .btn-primary {
@@ -31,6 +59,16 @@ a:hover {
 }
 .btn-primary:hover {
   background: var(--primary-dark);
+}
+
+/* Utility class for light links */
+.link-light {
+  color: white !important;
+  text-decoration-color: rgba(255, 255, 255, 0.5);
+}
+.link-light:hover {
+  color: var(--accent-color) !important;
+  text-decoration-color: var(--accent-color);
 }
 
 /* Add more theme-specific styles as needed */

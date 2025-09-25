@@ -17,34 +17,65 @@ const OathModal: React.FC<OathModalProps> = ({ open, onAccept, onClose }) => {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center backdrop-blur-sm bg-black/20">
-      <div className="bg-white rounded-lg shadow-lg max-w-lg w-full p-8 relative">
-        <button
-          className="absolute top-3 right-3 text-gray-500 hover:text-gray-700 text-2xl"
-          onClick={onClose}
-          aria-label="Close"
-        >
-          &times;
-        </button>
-        <h2 className="text-2xl font-bold mb-4 text-[#0057b7] text-center">
-          Oath for World Tourism Day
-        </h2>
-        <p className="mb-6 whitespace-pre-line text-gray-700 text-center">
-          {OATH_TEXT}
-        </p>
-        <div className="flex justify-center gap-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center backdrop-blur-sm bg-black/20 p-4">
+      <div className="bg-white rounded-lg shadow-2xl border border-gray-200 max-w-lg w-full relative overflow-hidden">
+        {/* Modal Header */}
+        <div className="bg-gradient-to-r from-[#002147] to-[#0057b7] px-6 py-4 relative">
           <button
-            className="bg-[#0057b7] hover:bg-[#003580] text-white font-semibold px-6 py-2 rounded"
-            onClick={onAccept}
-          >
-            I Accept
-          </button>
-          <button
-            className="bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold px-6 py-2 rounded"
+            className="absolute top-3 right-3 text-white/80 hover:text-white text-2xl font-light transition-colors duration-200"
             onClick={onClose}
+            aria-label="Close modal"
           >
-            Cancel
+            ×
           </button>
+          <h2 className="text-lg sm:text-xl font-semibold text-white text-center pr-8">
+            World Tourism Day Oath
+          </h2>
+          <p className="text-white/90 text-xs sm:text-sm text-center mt-1">
+            Commitment to Responsible Tourism
+          </p>
+        </div>
+
+        {/* Modal Content */}
+        <div className="p-6 sm:p-8">
+          {/* Oath Icon */}
+          <div className="flex justify-center mb-6">
+            <div className="bg-gradient-to-r from-[#0057b7] to-[#003580] rounded-full p-3">
+              <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            </div>
+          </div>
+
+          {/* Oath Text */}
+          <div className="bg-gray-50 rounded-lg p-4 sm:p-6 mb-6 border-l-4 border-[#0057b7]">
+            <p className="whitespace-pre-line text-gray-700 text-sm sm:text-base leading-relaxed text-center">
+              {OATH_TEXT}
+            </p>
+          </div>
+
+          {/* Action Buttons */}
+          <div className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
+            <button
+              className="bg-gradient-to-r from-[#0057b7] to-[#003580] hover:from-[#003580] hover:to-[#002147] text-white font-semibold px-6 py-3 rounded-lg shadow-md transition-all duration-300 transform hover:scale-105 text-sm sm:text-base"
+              onClick={onAccept}
+            >
+              I Accept the Oath
+            </button>
+            <button
+              className="bg-gray-100 hover:bg-gray-200 text-gray-700 hover:text-gray-800 font-medium px-6 py-3 rounded-lg border border-gray-300 transition-all duration-300 text-sm sm:text-base"
+              onClick={onClose}
+            >
+              Cancel
+            </button>
+          </div>
+
+          {/* Footer Note */}
+          <div className="mt-6 pt-4 border-t border-gray-200">
+            <p className="text-xs text-gray-500 text-center">
+              By accepting this oath, you commit to being a responsible tourist and global citizen.
+            </p>
+          </div>
         </div>
       </div>
     </div>
