@@ -162,40 +162,50 @@ export default function HomePage() {
       </section>
 
       {/* Event Photos Section */}
-      <section id="event-gallery" className="py-12 lg:py-16 bg-white">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#002147] mb-4">Event Gallery</h2>
-            <div className="w-16 h-1 bg-[#0057b7] mx-auto"></div>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-6xl mx-auto">
-            <div className="group relative aspect-[16/10] rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
-              <Image
-                src="/images/event1.png"
-                alt="World Tourism Day Event - Session 1"
-                fill
-                className="object-cover group-hover:scale-105 transition-transform duration-300"
-                sizes="(max-width: 768px) 100vw, 50vw"
-                priority
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            </div>
-            
-            <div className="group relative aspect-[16/10] rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
-              <Image
-                src="/images/event2.png"
-                alt="World Tourism Day Event - Session 2"
-                fill
-                className="object-cover group-hover:scale-105 transition-transform duration-300"
-                sizes="(max-width: 768px) 100vw, 50vw"
-                priority
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            </div>
-          </div>
-        </div>
-      </section>
+<section id="event-gallery" className="py-12 lg:py-16 bg-white">
+  <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="text-center mb-10">
+      <h2 className="text-2xl sm:text-3xl font-bold text-[#002147] mb-4">Event Gallery</h2>
+      <div className="w-16 h-1 bg-[#0057b7] mx-auto"></div>
+    </div>
+    
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-6xl mx-auto">
+      <div className="group relative aspect-[16/10] rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
+        <Image
+          src="/images/event1.png"
+          alt="World Tourism Day Event - Session 1"
+          fill
+          className="object-cover group-hover:scale-105 transition-transform duration-300"
+          sizes="(max-width: 768px) 100vw, 50vw"
+          priority
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+      </div>
+      <div className="group relative aspect-[16/10] rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
+        <Image
+          src="/images/event2.png"
+          alt="World Tourism Day Event - Session 2"
+          fill
+          className="object-cover group-hover:scale-105 transition-transform duration-300"
+          sizes="(max-width: 768px) 100vw, 50vw"
+          priority
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+      </div>
+      {/* New Event Photo */}
+      <div className="group relative aspect-[16/10] rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
+        <Image
+          src="/images/event3.jpeg"
+          alt="World Tourism Day Event - Session 3"
+          fill
+          className="object-cover group-hover:scale-105 transition-transform duration-300"
+          sizes="(max-width: 768px) 100vw, 50vw"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 {/* Event Highlights Section */}
 <section className="py-12 lg:py-16 bg-gray-50">
@@ -254,6 +264,13 @@ export default function HomePage() {
             <ProfessorCard/>
           </div>
           <p className="text-center text-[#8B0000] mt-10">Supported by Institute of Tourism Studies Alumni Association (ITSAA)</p>
+          <Image
+            src="/images/its-logo.png"
+            alt="ITSAA Logo"
+            width={300}
+            height={200}
+            className="mx-auto mt-4"
+          />
         </div>
       </section>
 

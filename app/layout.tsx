@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "World Tourism Day | Lucknow University",
+  title: "World Tourism Day | ITS, Lucknow University",
   description: "Participate in World Tourism Day celebrations and generate your certificate with Lucknow University.",
 };
 
