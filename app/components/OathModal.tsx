@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 
 type OathModalProps = {
@@ -8,6 +8,8 @@ type OathModalProps = {
 };
 
 const OathModal: React.FC<OathModalProps> = ({ open, onAccept, onClose }) => {
+  const [lang, setLang] = useState<"hindi" | "english">("hindi");
+
   if (!open) return null;
 
   return (
@@ -33,33 +35,56 @@ const OathModal: React.FC<OathModalProps> = ({ open, onAccept, onClose }) => {
         {/* Modal Content - Scrollable */}
         <div className="flex-1 overflow-y-auto">
           <div className="p-4 sm:p-6 lg:p-8">
-            {/* Oath Icon */}
-            <div className="flex justify-center mb-4 sm:mb-6">
-              <div className="bg-gradient-to-r from-[#0057b7] to-[#003580] rounded-full p-2 sm:p-3">
-                <svg className="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                </svg>
-              </div>
+            {/* Language Switcher */}
+            <div className="flex justify-center mb-4">
+              <button
+                className={`px-4 py-2 rounded-l-lg border border-[#0057b7] font-semibold text-sm ${
+                  lang === "hindi"
+                    ? "bg-[#0057b7] text-white"
+                    : "bg-white text-[#0057b7]"
+                }`}
+                onClick={() => setLang("hindi")}
+              >
+                हिंदी
+              </button>
+              <button
+                className={`px-4 py-2 rounded-r-lg border border-l-0 border-[#0057b7] font-semibold text-sm ${
+                  lang === "english"
+                    ? "bg-[#0057b7] text-white"
+                    : "bg-white text-[#0057b7]"
+                }`}
+                onClick={() => setLang("english")}
+              >
+                English
+              </button>
             </div>
 
             {/* Oath Image - Clean White Background */}
             <div className="bg-white rounded-lg p-2 sm:p-3 mb-4 sm:mb-6">
               <div className="flex justify-center items-center">
-                <div 
+                <div
                   className="
-                    relative 
-                    w-full 
-                    max-w-[280px] 
+                    relative
+                    w-full
+                    max-w-[280px]
                     aspect-[210/297]
-                    sm:max-w-[400px] 
-                    md:max-w-[500px] 
+                    sm:max-w-[400px]
+                    md:max-w-[500px]
                     lg:max-w-[600px]
                     xl:max-w-[700px]
                   "
                 >
                   <Image
-                    src="/images/oath-design.png"
-                    alt="World Tourism Day Oath - Commitment to Responsible Tourism"
+                    src={
+                      lang === "hindi"
+                        ? "/images/oath-design-hindi.png"
+                        : "/images/oath-design-english.png"
+                    }
+                    alt={
+                      lang === "hindi"
+                        ? "World Tourism Day Oath Hindi"
+                        : "World Tourism Day Oath English"
+                    }
                     fill
                     className="object-contain rounded-lg"
                     sizes="(max-width: 640px) 280px, (max-width: 768px) 400px, (max-width: 1024px) 500px, (max-width: 1280px) 600px, 700px"

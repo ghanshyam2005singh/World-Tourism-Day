@@ -12,11 +12,11 @@ type UserFormProps = {
 
 const professions = [
   "Student",
-  "Teacher",
-  "Faculty Member",
-  "Research Scholar",
-  "Administrative Staff",
-  "Industry Professional",
+  "Alumni",
+  "Professional",
+  "Educator",
+  "Community Member",
+  "Partner",
   "Other",
 ];
 
