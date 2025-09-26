@@ -156,7 +156,7 @@ const UserForm: React.FC<UserFormProps> = ({ onSubmit }) => {
               disabled={isSubmitting || alreadyGenerated}
             />
             <p className="text-xs text-gray-500">
-              Maximum 30 characters allowed
+              Maximum 18 characters allowed
             </p>
           </div>
 
