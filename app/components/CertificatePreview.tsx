@@ -33,21 +33,21 @@ const CertificatePreview: React.FC<CertificatePreviewProps> = ({
         <div className="w-full overflow-x-auto">
           <div
             id="certificate-preview"
-            className="relative mx-auto min-w-[900px]"
+            className="relative mx-auto min-w-[800px]"
             style={{
-              width: "900px",
-              height: "650px",
+              width: "800px",
+              height: "566px", // Maintaining 2000x1414 aspect ratio (800 * 1414/2000 = 566)
               backgroundImage: "url('/images/certificate-bg.png')",
               backgroundSize: "cover",
               backgroundPosition: "center",
-              backgroundRepeat: "no-none",
+              backgroundRepeat: "no-repeat",
             }}
           >
-            {/* Name Overlay */}
+            {/* Name Overlay - Adjusted for new dimensions */}
             <div
               style={{
                 position: "absolute",
-                top: "320px",
+                top: "190px", // Adjusted for new height
                 left: "0",
                 width: "100%",
                 textAlign: "center",
@@ -61,23 +61,6 @@ const CertificatePreview: React.FC<CertificatePreviewProps> = ({
               {name}
             </div>
 
-            {/* Profession Overlay */}
-            {profession && (
-              <div
-                style={{
-                  position: "absolute",
-                  top: "380px",
-                  left: "0",
-                  width: "100%",
-                  textAlign: "center",
-                  fontSize: "1.5rem",
-                  color: "#374151",
-                  fontWeight: "500",
-                }}
-              >
-                {profession}
-              </div>
-            )}
           </div>
         </div>
 

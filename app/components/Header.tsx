@@ -42,18 +42,10 @@ const Header = () => {
             </div>
             <div className="min-w-0">
               <h1 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold leading-tight">
-                International World Tourism Day
+                World Tourism Day
               </h1>
               <p className="text-xs sm:text-sm md:text-base text-white/90 mt-1">
-                Organized by{" "}
-                <Link
-                  href="https://www.lkouniv.ac.in/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline hover:text-yellow-300 transition-colors duration-200"
-                >
-                  Lucknow University
-                </Link>
+                27th September 2025 
               </p>
             </div>
           </div>
