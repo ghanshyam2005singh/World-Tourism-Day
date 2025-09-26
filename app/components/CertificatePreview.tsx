@@ -47,13 +47,13 @@ const CertificatePreview: React.FC<CertificatePreviewProps> = ({
             <div
               style={{
                 position: "absolute",
-                top: "190px", // Adjusted for new height
+                top: "150px", // Adjusted for new height
                 left: "0",
                 width: "100%",
                 textAlign: "center",
                 fontSize: "2.5rem",
                 fontWeight: "bold",
-                color: "#0057b7",
+                color: "#002147",
                 letterSpacing: "2px",
                 textShadow: "1px 1px 2px #fff",
               }}
