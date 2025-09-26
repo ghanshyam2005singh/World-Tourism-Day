@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
 type UserFormProps = {
   onSubmit: (data: {
@@ -20,6 +20,8 @@ const professions = [
   "Other",
 ];
 
+const CERTIFICATE_KEY = "wtd_certificate_generated";
+
 const UserForm: React.FC<UserFormProps> = ({ onSubmit }) => {
   const [form, setForm] = useState({
     name: "",
@@ -29,6 +31,17 @@ const UserForm: React.FC<UserFormProps> = ({ onSubmit }) => {
   });
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [alreadyGenerated, setAlreadyGenerated] = useState(false);
+
+  // Check if certificate was already generated on component mount
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const certificateGenerated = localStorage.getItem(CERTIFICATE_KEY);
+      if (certificateGenerated) {
+        setAlreadyGenerated(true);
+      }
+    }
+  }, []);
 
   function handleChange(
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
@@ -39,11 +52,18 @@ const UserForm: React.FC<UserFormProps> = ({ onSubmit }) => {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    
+    // Check if certificate already generated
+    if (alreadyGenerated) {
+      setError("You have already generated your certificate from this browser.");
+      return;
+    }
+
     if (!form.name || !form.gender || !form.profession || !form.email) {
       setError("All fields are required.");
       return;
     }
-    
+
     // Email validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(form.email)) {
@@ -51,9 +71,33 @@ const UserForm: React.FC<UserFormProps> = ({ onSubmit }) => {
       return;
     }
 
+    // Allow only common email providers
+    const allowedDomains = [
+      "gmail.com",
+      "yahoo.com",
+      "hotmail.com",
+      "outlook.com",
+      "rediffmail.com",
+      "icloud.com",
+      "protonmail.com",
+      "lkouniv.ac.in"
+    ];
+    const emailDomain = form.email.split("@")[1]?.toLowerCase();
+    if (!allowedDomains.includes(emailDomain)) {
+      setError("Please use a common email provider (e.g., Gmail, Yahoo, Hotmail, Outlook, etc.).");
+      return;
+    }
+
     setIsSubmitting(true);
     try {
       await onSubmit(form);
+      // Mark certificate as generated in localStorage
+      localStorage.setItem(CERTIFICATE_KEY, JSON.stringify({
+        generated: true,
+        timestamp: Date.now(),
+        email: form.email
+      }));
+      setAlreadyGenerated(true);
     } catch (error) {
       setError("An error occurred. Please try again.");
       setIsSubmitting(false);
@@ -75,6 +119,25 @@ const UserForm: React.FC<UserFormProps> = ({ onSubmit }) => {
 
         {/* Form Body */}
         <form onSubmit={handleSubmit} className="p-6 space-y-6">
+          {/* Certificate Already Generated Warning */}
+          {alreadyGenerated && (
+            <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+              <div className="flex items-center">
+                <svg className="w-5 h-5 text-yellow-600 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.732-.833-2.5 0L4.268 15.5c-.77.833.192 2.5 1.732 2.5z" />
+                </svg>
+                <div>
+                  <p className="text-yellow-800 font-medium text-sm">
+                    Certificate Already Generated
+                  </p>
+                  <p className="text-yellow-700 text-xs mt-1">
+                    You have already generated your certificate from this browser. Clear your browser data to generate a new certificate.
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* Name Field */}
           <div className="space-y-2">
             <label htmlFor="name" className="block text-sm font-medium text-gray-700">
@@ -85,12 +148,16 @@ const UserForm: React.FC<UserFormProps> = ({ onSubmit }) => {
               type="text"
               name="name"
               required
+              maxLength={17}
               value={form.name}
               onChange={handleChange}
               placeholder="Enter your full name as per official records"
               className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0057b7] focus:border-[#0057b7] transition-colors duration-200 text-sm sm:text-base"
-              disabled={isSubmitting}
+              disabled={isSubmitting || alreadyGenerated}
             />
+            <p className="text-xs text-gray-500">
+              Maximum 30 characters allowed
+            </p>
           </div>
 
           {/* Gender Field */}
@@ -105,7 +172,7 @@ const UserForm: React.FC<UserFormProps> = ({ onSubmit }) => {
               value={form.gender}
               onChange={handleChange}
               className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0057b7] focus:border-[#0057b7] transition-colors duration-200 text-sm sm:text-base bg-white"
-              disabled={isSubmitting}
+              disabled={isSubmitting || alreadyGenerated}
             >
               <option value="">Select Gender</option>
               <option value="Male">Male</option>
@@ -126,7 +193,7 @@ const UserForm: React.FC<UserFormProps> = ({ onSubmit }) => {
               value={form.profession}
               onChange={handleChange}
               className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0057b7] focus:border-[#0057b7] transition-colors duration-200 text-sm sm:text-base bg-white"
-              disabled={isSubmitting}
+              disabled={isSubmitting || alreadyGenerated}
             >
               <option value="">Select Profession</option>
               {professions.map((p) => (
@@ -151,10 +218,10 @@ const UserForm: React.FC<UserFormProps> = ({ onSubmit }) => {
               onChange={handleChange}
               placeholder="Enter your email address"
               className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0057b7] focus:border-[#0057b7] transition-colors duration-200 text-sm sm:text-base"
-              disabled={isSubmitting}
+              disabled={isSubmitting || alreadyGenerated}
             />
             <p className="text-xs text-gray-500">
-              Your certificate will be generated instantly after submission
+              Use Gmail, Yahoo, Hotmail, Outlook, or other common email providers
             </p>
           </div>
 
@@ -173,9 +240,9 @@ const UserForm: React.FC<UserFormProps> = ({ onSubmit }) => {
           {/* Submit Button */}
           <button
             type="submit"
-            disabled={isSubmitting}
+            disabled={isSubmitting || alreadyGenerated}
             className={`w-full py-3 px-6 rounded-lg font-semibold text-white transition-all duration-300 transform text-sm sm:text-base ${
-              isSubmitting
+              isSubmitting || alreadyGenerated
                 ? "bg-gray-400 cursor-not-allowed"
                 : "bg-gradient-to-r from-[#0057b7] to-[#003580] hover:from-[#003580] hover:to-[#002147] hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0"
             }`}
@@ -188,6 +255,8 @@ const UserForm: React.FC<UserFormProps> = ({ onSubmit }) => {
                 </svg>
                 Processing...
               </div>
+            ) : alreadyGenerated ? (
+              "Certificate Already Generated"
             ) : (
               "Generate Certificate"
             )}
