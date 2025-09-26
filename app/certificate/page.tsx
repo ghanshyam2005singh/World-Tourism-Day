@@ -107,12 +107,6 @@ export default function CertificatePage() {
                 {/* Additional Actions */}
                 <div className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
                   <button
-                    onClick={handleReset}
-                    className="bg-gray-100 hover:bg-gray-200 text-gray-700 hover:text-gray-800 font-medium px-6 py-3 rounded-lg border border-gray-300 transition-all duration-300 text-sm sm:text-base"
-                  >
-                    Generate Another Certificate
-                  </button>
-                  <button
                     onClick={() => window.location.href = '/'}
                     className="bg-[#0057b7] hover:bg-[#003580] text-white font-semibold px-6 py-3 rounded-lg transition-all duration-300 text-sm sm:text-base"
                   >
