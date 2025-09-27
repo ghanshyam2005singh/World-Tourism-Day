@@ -33,14 +33,14 @@ const Header = () => {
           <div className="flex items-center gap-3 sm:gap-4">
             <div className="flex flex-row items-center gap-2 sm:gap-3">
               <Image
-                src="/images/lu-logo-2.jpg"
+                src="/images/lucknow-university-logo.png"
                 alt="Lucknow University Logo"
                 width={50}
                 height={50}
                 className="sm:w-[60px] sm:h-[60px] rounded bg-white p-1 shadow-sm"
               />
               <Image
-                src="/images/lucknow-university-logo.png"
+                src="/images/lu-logo-2.jpg"
                 alt="Lucknow University Logo"
                 width={50}
                 height={50}
