@@ -101,15 +101,28 @@ const Footer = () => {
 
               {/* Developer Credit */}
               <div className="text-white/90 text-center sm:text-right">
-                Developed by{" "}
-                <span className="font-semibold text-yellow-300">Ghanshyam Singh</span>
-                {" | "}
-                <a 
-                  href="mailto:ghanshyam2005singh@gmail.com" 
-                  className="text-yellow-300 hover:text-yellow-200 transition-colors duration-200 font-medium underline decoration-yellow-300/50 hover:decoration-yellow-200"
-                >
-                  Contact Developer
-                </a>
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-end gap-1 sm:gap-2">
+    <span>
+      Developed by{" "}
+      <span className="font-semibold text-yellow-300">Ghanshyam Singh</span>
+    </span>
+    <span className="hidden sm:inline text-yellow-300 text-xs">|</span>
+    <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
+      <a 
+        href="mailto:ghanshyam2005singh@gmail.com" 
+        className="text-yellow-300 hover:text-yellow-200 transition-colors duration-200 font-medium underline decoration-yellow-300/50 hover:decoration-yellow-200 text-xs"
+      >
+        📧 Email Developer
+      </a>
+      <span className="hidden sm:inline text-yellow-300 text-xs">•</span>
+      <a 
+        href="tel:9616903212" 
+        className="text-yellow-300 hover:text-yellow-200 transition-colors duration-200 font-medium underline decoration-yellow-300/50 hover:decoration-yellow-200 text-xs"
+      >
+        📱 Call Developer
+      </a>
+    </div>
+    </div>
               </div>
             </div>
           </div>
