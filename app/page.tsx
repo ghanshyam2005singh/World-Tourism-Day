@@ -8,6 +8,7 @@ import Link from "next/link";
 
 export default function HomePage() {
   const [oathOpen, setOathOpen] = useState(false);
+  const [selectedImage, setSelectedImage] = useState(null);
 
   return (
     <main className="min-h-screen bg-gradient-to-br from-[#f8fafc] via-[#f1f5f9] to-[#e2e8f0]">
@@ -25,9 +26,6 @@ export default function HomePage() {
             
             {/* Left Content */}
             <div className="text-center lg:text-left">
-              {/* University Logo */}
-              
-              
               <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 leading-tight">
                 University of Lucknow
               </h1>
@@ -161,7 +159,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Event Photos Section */}
+{/* Event Photos Section - UPDATED */}
 <section id="event-gallery" className="py-12 lg:py-16 bg-white">
   <div className="container mx-auto px-4 sm:px-6 lg:px-8">
     <div className="text-center mb-10">
@@ -169,10 +167,11 @@ export default function HomePage() {
       <div className="w-16 h-1 bg-[#0057b7] mx-auto"></div>
     </div>
     
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-6xl mx-auto">
-      <div className="group relative aspect-[16/10] rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
+    {/* Updated Grid with flexible aspect ratios */}
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-6xl mx-auto mb-8">
+      <div className="group relative min-h-[250px] max-h-[350px] rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
         <Image
-          src="/images/event1.png"
+          src="/images/event1.jpeg"
           alt="World Tourism Day Event - Session 1"
           fill
           className="object-cover group-hover:scale-105 transition-transform duration-300"
@@ -181,9 +180,9 @@ export default function HomePage() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
       </div>
-      <div className="group relative aspect-[16/10] rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
+      <div className="group relative min-h-[250px] max-h-[350px] rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
         <Image
-          src="/images/event2.png"
+          src="/images/event2.jpeg"
           alt="World Tourism Day Event - Session 2"
           fill
           className="object-cover group-hover:scale-105 transition-transform duration-300"
@@ -192,11 +191,20 @@ export default function HomePage() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
       </div>
-      {/* New Event Photo */}
-      <div className="group relative aspect-[16/10] rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
+      <div className="group relative min-h-[250px] max-h-[350px] rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
         <Image
           src="/images/event3.jpeg"
           alt="World Tourism Day Event - Session 3"
+          fill
+          className="object-contain group-hover:scale-105 transition-transform duration-300 bg-gray-100"
+          sizes="(max-width: 768px) 100vw, 50vw"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+      </div>
+      <div className="group relative min-h-[250px] max-h-[350px] rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
+        <Image
+          src="/images/event4.jpeg"
+          alt="World Tourism Day Event - Session 4"
           fill
           className="object-cover group-hover:scale-105 transition-transform duration-300"
           sizes="(max-width: 768px) 100vw, 50vw"
@@ -204,53 +212,66 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
       </div>
     </div>
+
+    {/* View All Photos Button */}
+<div className="text-center">
+  <Link
+    href="/gallery"
+    className="inline-flex items-center bg-white hover:bg-gray-100 text-[#0057b7] hover:text-[#003580] border-2 border-[#0057b7] font-semibold px-8 py-3 rounded-lg shadow-md transition-all duration-300 transform hover:scale-105"
+  >
+    <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+    </svg>
+    View All Photos
+  </Link>
+</div>
   </div>
 </section>
 
-{/* Event Highlights Section */}
-<section className="py-12 lg:py-16 bg-gray-50">
-  <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-    <div className="text-center mb-10">
-      <h2 className="text-2xl sm:text-3xl font-bold text-[#002147] mb-4">Event Highlights</h2>
-      <div className="w-16 h-1 bg-[#0057b7] mx-auto mb-6"></div>
-    </div>
-    
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-      <div className="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300">
-        <div className="flex items-start space-x-3">
-          <div className="flex-shrink-0 w-2 h-2 bg-[#0057b7] rounded-full mt-2"></div>
-          <p className="text-gray-700 leading-relaxed">
-            Take the World Tourism Day Oath online from anywhere
-          </p>
+      {/* Event Highlights Section */}
+      <section className="py-12 lg:py-16 bg-gray-50">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#002147] mb-4">Event Highlights</h2>
+            <div className="w-16 h-1 bg-[#0057b7] mx-auto mb-6"></div>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <div className="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300">
+              <div className="flex items-start space-x-3">
+                <div className="flex-shrink-0 w-2 h-2 bg-[#0057b7] rounded-full mt-2"></div>
+                <p className="text-gray-700 leading-relaxed">
+                  Take the World Tourism Day Oath online from anywhere
+                </p>
+              </div>
+            </div>
+            <div className="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300">
+              <div className="flex items-start space-x-3">
+                <div className="flex-shrink-0 w-2 h-2 bg-[#0057b7] rounded-full mt-2"></div>
+                <p className="text-gray-700 leading-relaxed">
+                  Instantly download your official participation certificate
+                </p>
+              </div>
+            </div>
+            <div className="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300">
+              <div className="flex items-start space-x-3">
+                <div className="flex-shrink-0 w-2 h-2 bg-[#0057b7] rounded-full mt-2"></div>
+                <p className="text-gray-700 leading-relaxed">
+                  Open to all students, faculty, and the public
+                </p>
+              </div>
+            </div>
+            <div className="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300">
+              <div className="flex items-start space-x-3">
+                <div className="flex-shrink-0 w-2 h-2 bg-[#0057b7] rounded-full mt-2"></div>
+                <p className="text-gray-700 leading-relaxed">
+                  Celebrate responsible tourism with Lucknow University
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-      <div className="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300">
-        <div className="flex items-start space-x-3">
-          <div className="flex-shrink-0 w-2 h-2 bg-[#0057b7] rounded-full mt-2"></div>
-          <p className="text-gray-700 leading-relaxed">
-            Instantly download your official participation certificate
-          </p>
-        </div>
-      </div>
-      <div className="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300">
-        <div className="flex items-start space-x-3">
-          <div className="flex-shrink-0 w-2 h-2 bg-[#0057b7] rounded-full mt-2"></div>
-          <p className="text-gray-700 leading-relaxed">
-            Open to all students, faculty, and the public
-          </p>
-        </div>
-      </div>
-      <div className="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300">
-        <div className="flex items-start space-x-3">
-          <div className="flex-shrink-0 w-2 h-2 bg-[#0057b7] rounded-full mt-2"></div>
-          <p className="text-gray-700 leading-relaxed">
-            Celebrate responsible tourism with Lucknow University
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+      </section>
 
       {/* Professor Section */}
       <section className="py-12 lg:py-16 bg-white">
