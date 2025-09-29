@@ -313,7 +313,7 @@ export default function EventStats() {
                 Processing All Records...
               </span>
             ) : (
-              "Refresh Complete Statistics"
+              "Refresh Statistics"
             )}
           </button>
         </div>
