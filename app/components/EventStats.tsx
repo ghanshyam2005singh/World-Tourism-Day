@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { db } from "../../utils/firebase";
-import { collection, getDocs, query, orderBy } from "firebase/firestore";
+import { collection, getDocs, query, orderBy, getCountFromServer } from "firebase/firestore";
 
 type StatsData = {
   totalOaths: number;
@@ -16,6 +16,9 @@ type StatsData = {
   error: string | null;
 };
 
+const CACHE_DURATION = 300000; // 5 minutes cache (reduced since we want more accurate data)
+const CACHE_KEY = "event_stats_cache_full";
+
 export default function EventStats() {
   const [stats, setStats] = useState<StatsData>({
     totalOaths: 0,
@@ -24,6 +27,7 @@ export default function EventStats() {
     isLoading: true,
     error: null,
   });
+  const [lastFetch, setLastFetch] = useState(0);
 
   useEffect(() => {
     fetchStatsFromFirestore();
@@ -31,19 +35,50 @@ export default function EventStats() {
 
   const fetchStatsFromFirestore = async () => {
     try {
+      // Rate limiting - prevent too frequent requests (reduced to 30 seconds for accuracy)
+      const now = Date.now();
+      if (now - lastFetch < 30000) { // 30 seconds minimum between fetches
+        setStats(prev => ({ ...prev, isLoading: false }));
+        return;
+      }
+
+      // Check localStorage cache first
+      if (typeof window !== "undefined") {
+        const cached = localStorage.getItem(CACHE_KEY);
+        if (cached) {
+          try {
+            const { data: cachedData, timestamp } = JSON.parse(cached);
+            // If cache is still valid, use cached data
+            if (Date.now() - timestamp < CACHE_DURATION) {
+              setStats({
+                ...cachedData,
+                isLoading: false,
+                error: null,
+              });
+              console.log("Using cached complete event stats");
+              return; // Don't fetch from Firebase
+            }
+          } catch (parseError) {
+            console.warn("Stats cache parse error, fetching fresh data");
+          }
+        }
+      }
+
+      console.log("Fetching COMPLETE event stats from Firebase (all records)...");
       setStats(prev => ({ ...prev, isLoading: true, error: null }));
 
-      // Fetch data from both collections (certificates and any other oath collection)
       const certificatesRef = collection(db, "certificates");
-      const certificatesQuery = query(certificatesRef, orderBy("createdAt", "desc"));
-      const certificatesSnapshot = await getDocs(certificatesQuery);
+
+      // Fetch ALL documents for 100% accurate statistics
+      const allQuery = query(certificatesRef, orderBy("createdAt", "desc"));
+      const allSnapshot = await getDocs(allQuery);
 
       let totalCount = 0;
       let genderCount = { male: 0, female: 0, other: 0 };
       let professionCount: { [key: string]: number } = {};
 
-      // Process certificates data
-      certificatesSnapshot.forEach((doc) => {
+      // Process ALL documents for complete accurate statistics
+      allSnapshot.forEach((doc) => {
         const data = doc.data();
         totalCount++;
 
@@ -58,28 +93,75 @@ export default function EventStats() {
         professionCount[profession] = (professionCount[profession] || 0) + 1;
       });
 
-      setStats({
+      const newStats = {
         totalOaths: totalCount,
         genderStats: genderCount,
         professionStats: professionCount,
         isLoading: false,
         error: null,
-      });
+      };
+
+      setStats(newStats);
+      setLastFetch(now);
+
+      // Cache the result with timestamp
+      if (typeof window !== "undefined") {
+        localStorage.setItem(CACHE_KEY, JSON.stringify({
+          data: {
+            totalOaths: totalCount,
+            genderStats: genderCount,
+            professionStats: professionCount,
+          },
+          timestamp: Date.now()
+        }));
+      }
+
+      console.log(`Complete stats fetched and cached: ${totalCount} total records processed`);
 
     } catch (error) {
-      console.error("Error fetching stats:", error);
+      console.error("Error fetching complete stats:", error);
+      
+      // Fallback to cached data even if expired
+      if (typeof window !== "undefined") {
+        const cached = localStorage.getItem(CACHE_KEY);
+        if (cached) {
+          try {
+            const { data: cachedData } = JSON.parse(cached);
+            setStats({
+              ...cachedData,
+              isLoading: false,
+              error: "Using cached data (connection issue)",
+            });
+            console.log("Using expired complete cache as fallback");
+            return;
+          } catch {
+            // Continue to set error state
+          }
+        }
+      }
+
       setStats(prev => ({
         ...prev,
         isLoading: false,
-        error: "Failed to load statistics. Please try again later.",
+        error: "Failed to load complete statistics. Please try again later.",
       }));
     }
+  };
+
+  // Manual refresh function
+  const refreshStats = async () => {
+    // Clear cache and force refresh
+    if (typeof window !== "undefined") {
+      localStorage.removeItem(CACHE_KEY);
+    }
+    setLastFetch(0);
+    await fetchStatsFromFirestore();
   };
 
   const getTopProfessions = () => {
     return Object.entries(stats.professionStats)
       .sort(([,a], [,b]) => b - a)
-      .slice(0, 6); // Show top 6 professions
+      .slice(0, 8); // Show top 8 professions since we have complete data
   };
 
   if (stats.isLoading) {
@@ -87,14 +169,14 @@ export default function EventStats() {
       <section id="oath-stats" className="max-w-4xl mx-auto my-12 px-6">
         <div className="bg-white rounded-2xl shadow-lg p-8 text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#0057b7] mx-auto mb-4"></div>
-          <h3 className="text-xl font-semibold text-[#002147]">Loading Statistics...</h3>
-          <p className="text-gray-600 mt-2">Fetching latest data</p>
+          <h3 className="text-xl font-semibold text-[#002147]">Loading Complete Statistics...</h3>
+          <p className="text-gray-600 mt-2">Processing all certificate records</p>
         </div>
       </section>
     );
   }
 
-  if (stats.error) {
+  if (stats.error && stats.totalOaths === 0) {
     return (
       <section id="oath-stats" className="max-w-4xl mx-auto my-12 px-6">
         <div className="bg-white rounded-2xl shadow-lg p-8 text-center">
@@ -103,10 +185,10 @@ export default function EventStats() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
           </div>
-          <h3 className="text-xl font-semibold text-[#002147] mb-2">Unable to Load Statistics</h3>
+          <h3 className="text-xl font-semibold text-[#002147] mb-2">Unable to Load Complete Statistics</h3>
           <p className="text-gray-600 mb-4">{stats.error}</p>
           <button
-            onClick={fetchStatsFromFirestore}
+            onClick={refreshStats}
             className="bg-[#0057b7] hover:bg-[#003580] text-white px-4 py-2 rounded-lg transition-colors duration-300"
           >
             Try Again
@@ -124,8 +206,11 @@ export default function EventStats() {
             <span></span> World Tourism Day Statistics
           </h3>
           <p className="text-[#002147] mt-2 text-base font-medium">
-            Live data • Last updated: {new Date().toLocaleString()}
+            Live Data • Last updated: {new Date().toLocaleString()}
           </p>
+          {stats.error && (
+            <p className="text-yellow-600 text-sm mt-1">⚠️ {stats.error}</p>
+          )}
         </div>
 
         {/* Main Stats */}
@@ -147,18 +232,33 @@ export default function EventStats() {
                 <span className="text-sm text-gray-600 flex items-center gap-1">
                   <span>♂️</span> Male
                 </span>
-                <span className="font-bold text-[#0057b7]">{stats.genderStats.male}</span>
+                <div className="text-right">
+                  <span className="font-bold text-[#0057b7]">{stats.genderStats.male}</span>
+                  <div className="text-xs text-gray-500">
+                    ({stats.totalOaths > 0 ? Math.round((stats.genderStats.male / stats.totalOaths) * 100) : 0}%)
+                  </div>
+                </div>
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-sm text-gray-600 flex items-center gap-1">
                   <span>♀️</span> Female
                 </span>
-                <span className="font-bold text-[#8B0000]">{stats.genderStats.female}</span>
+                <div className="text-right">
+                  <span className="font-bold text-[#8B0000]">{stats.genderStats.female}</span>
+                  <div className="text-xs text-gray-500">
+                    ({stats.totalOaths > 0 ? Math.round((stats.genderStats.female / stats.totalOaths) * 100) : 0}%)
+                  </div>
+                </div>
               </div>
               {stats.genderStats.other > 0 && (
                 <div className="flex justify-between items-center">
                   <span className="text-sm text-gray-600">Other</span>
-                  <span className="font-bold text-[#0057b7]">{stats.genderStats.other}</span>
+                  <div className="text-right">
+                    <span className="font-bold text-[#0057b7]">{stats.genderStats.other}</span>
+                    <div className="text-xs text-gray-500">
+                      ({stats.totalOaths > 0 ? Math.round((stats.genderStats.other / stats.totalOaths) * 100) : 0}%)
+                    </div>
+                  </div>
                 </div>
               )}
             </div>
@@ -168,9 +268,9 @@ export default function EventStats() {
           <div className="bg-white rounded-xl shadow p-6 text-center">
             <div className="text-3xl mb-2"></div>
             <div className="text-[#002147] font-semibold">Event Status</div>
-            <div className="text-green-600 font-bold">Active</div>
+            <div className="text-green-600 font-bold">Live</div>
             <div className="text-sm text-gray-600 mt-2">
-              Real-time updates
+              Sept 27, 2025
             </div>
           </div>
         </div>
@@ -183,9 +283,14 @@ export default function EventStats() {
               {getTopProfessions().map(([profession, count]) => (
                 <div key={profession} className="flex justify-between items-center bg-gray-50 rounded-lg p-3">
                   <span className="text-sm font-medium text-gray-700">{profession}</span>
-                  <span className="bg-[#0057b7] text-white text-xs font-bold px-2 py-1 rounded-full">
-                    {count}
-                  </span>
+                  <div className="text-right">
+                    <span className="bg-[#0057b7] text-white text-xs font-bold px-2 py-1 rounded-full">
+                      {count}
+                    </span>
+                    <div className="text-xs text-gray-500 mt-1">
+                      {stats.totalOaths > 0 ? Math.round((count / stats.totalOaths) * 100) : 0}%
+                    </div>
+                  </div>
                 </div>
               ))}
             </div>
@@ -195,7 +300,7 @@ export default function EventStats() {
         {/* Refresh Button */}
         <div className="text-center mt-6">
           <button
-            onClick={fetchStatsFromFirestore}
+            onClick={refreshStats}
             disabled={stats.isLoading}
             className="bg-[#0057b7] hover:bg-[#003580] disabled:bg-gray-400 text-white font-semibold px-6 py-3 rounded-lg transition-all duration-300 transform hover:scale-105 disabled:transform-none"
           >
@@ -205,10 +310,10 @@ export default function EventStats() {
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                 </svg>
-                Refreshing...
+                Processing All Records...
               </span>
             ) : (
-              "Refresh Statistics"
+              "Refresh Complete Statistics"
             )}
           </button>
         </div>
