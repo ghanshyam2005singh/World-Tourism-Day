@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import OathModal from "./components/OathModal";
 import ProfessorCard from "./components/ProfessorCard";
+import EventStats  from "./components/EventStats";
 import Link from "next/link";
 
 export default function HomePage() {
@@ -272,6 +273,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <EventStats />
 
       {/* Professor Section */}
       <section className="py-12 lg:py-16 bg-white">
