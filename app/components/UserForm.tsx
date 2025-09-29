@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import CertificateCount from "./CertificateCount";
 
 type UserFormProps = {
   onSubmit: (data: {
@@ -106,6 +107,15 @@ const UserForm: React.FC<UserFormProps> = ({ onSubmit }) => {
 
   return (
     <div className="w-full max-w-lg mx-auto">
+       {/* Certificate Count Display */}
+      <div className="mb-4 text-center">
+        <div className="bg-gradient-to-r from-[#0057b7] to-[#002147] rounded-lg p-4 shadow-lg">
+          <h3 className="text-white font-semibold mb-2">📊 Live Statistics</h3>
+          <CertificateCount />
+          <p className="text-white/80 text-xs mt-2">Total certificates generated</p>
+        </div>
+      </div>
+      
       <div className="bg-white rounded-lg shadow-lg border border-gray-200 overflow-hidden">
         {/* Form Header */}
         <div className="bg-gradient-to-r from-[#002147] to-[#0057b7] px-6 py-4">
