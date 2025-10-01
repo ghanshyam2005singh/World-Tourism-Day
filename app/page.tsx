@@ -274,7 +274,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <EventStats />
+     <EventStats />
 
       {/* Professor Section */}
       <section className="py-12 lg:py-16 bg-white">
