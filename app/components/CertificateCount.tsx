@@ -116,7 +116,7 @@
 export default function CertificateCount() {
   return (
     <div className="bg-white/10 rounded-lg p-4 text-center">
-      <div className="text-2xl sm:text-3xl font-bold text-white">395</div>
+      <div className="text-2xl sm:text-3xl font-bold text-white">407</div>
       <div className="text-xs sm:text-sm text-blue-200 mb-2">
         Certificates
       </div>
