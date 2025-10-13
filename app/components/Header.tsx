@@ -4,25 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import OathModal from "./OathModal";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [showOath, setShowOath] = useState(false);
   const router = useRouter();
-
-  // Handler for Generate Certificate click
-  const handleGenerateCertificate = (e?: React.MouseEvent) => {
-    if (e) e.preventDefault();
-    setShowOath(true);
-    setIsMenuOpen(false);
-  };
-
-  // Handler for accepting the oath
-  const handleAcceptOath = () => {
-    setShowOath(false);
-    router.push("/certificate");
-  };
 
   return (
     <header className="bg-gradient-to-r from-[#002147] via-[#003366] to-[#0057b7] text-white shadow-lg">
@@ -65,13 +50,12 @@ const Header = () => {
             >
               Home
             </Link>
-            <a
-              href="/certificate"
-              onClick={handleGenerateCertificate}
+            <Link
+              href="#oath-stats"
               className="bg-yellow-400 text-[#002147] text-sm lg:text-base font-semibold hover:bg-yellow-300 hover:text-[#003366] transition-all duration-200 px-4 py-2 rounded-lg shadow-md"
             >
-              Generate Certificate
-            </a>
+              View Event Statistics
+            </Link>
             <a
               href="https://www.lkouniv.ac.in/"
               target="_blank"
@@ -101,7 +85,6 @@ const Header = () => {
               )}
             </svg>
           </button>
-          
         </div>
 
         {/* Mobile Navigation Menu */}
@@ -115,13 +98,13 @@ const Header = () => {
               >
                 Home
               </Link>
-              <a
-                href="/certificate"
-                onClick={handleGenerateCertificate}
+              <Link
+                href="#oath-stats"
                 className="bg-yellow-400 text-[#002147] text-sm font-semibold hover:bg-yellow-300 hover:text-[#003366] transition-all duration-200 px-4 py-3 rounded-lg shadow-md"
+                onClick={() => setIsMenuOpen(false)}
               >
-                Generate Certificate
-              </a>
+                View Event Statistics
+              </Link>
               <a
                 href="https://www.lkouniv.ac.in/"
                 target="_blank"
@@ -134,13 +117,6 @@ const Header = () => {
             </nav>
           </div>
         )}
-
-        {/* Oath Modal */}
-        <OathModal
-          open={showOath}
-          onAccept={handleAcceptOath}
-          onClose={() => setShowOath(false)}
-        />
       </div>
     </header>
   );

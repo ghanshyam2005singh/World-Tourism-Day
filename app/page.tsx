@@ -2,13 +2,12 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import OathModal from "./components/OathModal";
 import ProfessorCard from "./components/ProfessorCard";
 import EventStats  from "./components/EventStats";
 import Link from "next/link";
 
 export default function HomePage() {
-  const [oathOpen, setOathOpen] = useState(false);
+ // const [oathOpen, setOathOpen] = useState(false);
   const [selectedImage, setSelectedImage] = useState(null);
 
   return (
@@ -46,19 +45,19 @@ export default function HomePage() {
               
               {/* CTA Buttons */}
               <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                <button
-                  className="bg-white text-[#0057b7] hover:bg-gray-50 font-semibold px-6 sm:px-8 py-3 sm:py-4 rounded-lg shadow-lg transition-all duration-300 text-sm sm:text-base transform hover:scale-105"
-                  onClick={() => setOathOpen(true)}
-                >
-                  🏆 Take the Oath & Get Certificate
-                </button>
-                <Link
-                  href="#event-gallery"
-                  className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-[#0057b7] font-semibold px-6 sm:px-8 py-3 sm:py-4 rounded-lg transition-all duration-300 text-sm sm:text-base text-center"
-                >
-                  📸 View Event Gallery
-                </Link>
-              </div>
+  <Link
+    href="#oath-stats"
+    className="bg-yellow-400 text-[#002147] font-semibold hover:bg-yellow-300 hover:text-[#003366] px-6 sm:px-8 py-3 sm:py-4 rounded-lg shadow-lg transition-all duration-300 text-sm sm:text-base transform hover:scale-105"
+  >
+    📊 View Event Statistics
+  </Link>
+  <Link
+    href="#event-gallery"
+    className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-[#0057b7] font-semibold px-6 sm:px-8 py-3 sm:py-4 rounded-lg transition-all duration-300 text-sm sm:text-base text-center"
+  >
+    📸 View Event Gallery
+  </Link>
+</div>
             </div>
 
             {/* Right Content - VC Details */}
@@ -311,16 +310,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      {/* Oath Modal */}
-      <OathModal
-        open={oathOpen}
-        onAccept={() => {
-          setOathOpen(false);
-          window.location.href = "/certificate";
-        }}
-        onClose={() => setOathOpen(false)}
-      />
     </main>
   );
 }
